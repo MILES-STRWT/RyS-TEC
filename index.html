@@ -196,4 +196,747 @@
             border-radius: 12px;
             padding: 2rem;
             display: flex;
-            flex-direction: column
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            transition: border-color 0.2s;
+        }
+
+        .card:hover {
+            border-color: var(--text-primary);
+        }
+
+        .card.featured {
+            border: 2px solid var(--text-primary);
+        }
+
+        .badge-top {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: var(--bg-secondary);
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .card.featured .badge-top {
+            background: var(--text-primary);
+            color: #fff;
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .price-tag {
+            font-size: 2.1rem;
+            font-weight: 800;
+            margin: 1rem 0;
+            letter-spacing: -0.03em;
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+        }
+
+        .price-tag span {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .features-list {
+            list-style: none;
+            margin: 1.2rem 0;
+            border-top: 1px solid var(--border);
+            padding-top: 1.2rem;
+        }
+
+        .features-list li {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.6rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .features-list li::before {
+            content: "✓";
+            color: var(--text-primary);
+            font-weight: 800;
+        }
+
+        .selector-box {
+            margin-bottom: 1.2rem;
+        }
+
+        .selector-box label {
+            display: block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+        }
+
+        .selector-box select {
+            width: 100%;
+            padding: 0.75rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            font-size: 0.9rem;
+            font-weight: 600;
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            outline: none;
+        }
+
+        .action-btn {
+            width: 100%;
+            padding: 0.85rem;
+            border: none;
+            border-radius: 8px;
+            background: var(--text-primary);
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: opacity 0.2s;
+        }
+
+        .action-btn:hover {
+            opacity: 0.85;
+        }
+
+        /* PRODUCT CARDS */
+        .product-card {
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            background: #fff;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-img-container {
+            height: 220px;
+            background: var(--bg-secondary);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .product-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .img-fallback {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 1rem;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .product-content {
+            padding: 1.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-content h3 {
+            font-size: 1.15rem;
+            font-weight: 800;
+            margin-bottom: 0.4rem;
+        }
+
+        .product-content p {
+            color: var(--text-secondary);
+            font-size: 0.88rem;
+            margin-bottom: 1rem;
+        }
+
+        .product-guarantee {
+            font-size: 0.78rem;
+            color: #16a34a;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .product-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--border);
+            padding-top: 1rem;
+            gap: 10px;
+        }
+
+        .unit-price {
+            font-size: 1.4rem;
+            font-weight: 800;
+        }
+
+        .unit-price small {
+            display: block;
+            font-size: 0.72rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+            text-transform: uppercase;
+        }
+
+        /* DRAWER CARRITO */
+        .cart-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 200;
+            display: none;
+            justify-content: flex-end;
+        }
+
+        .cart-overlay.open {
+            display: flex;
+        }
+
+        .cart-drawer {
+            width: 100%;
+            max-width: 400px;
+            background: #fff;
+            height: 100%;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 1rem;
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem 0;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid var(--border);
+            gap: 10px;
+        }
+
+        .cart-item h4 {
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        .cart-item span {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            display: block;
+        }
+
+        .wholesale-tag {
+            color: #16a34a !important;
+            font-weight: 700 !important;
+        }
+
+        .qty-box {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .qty-btn {
+            width: 24px;
+            height: 24px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            font-weight: 700;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        .cart-footer {
+            border-top: 1px solid var(--border);
+            padding-top: 1rem;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.15rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .wsp-btn {
+            width: 100%;
+            background: var(--wsp);
+            color: #fff;
+            border: none;
+            padding: 0.95rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: opacity 0.2s;
+        }
+
+        .wsp-btn:hover {
+            opacity: 0.9;
+        }
+
+        /* BOTÓN FLOTANTE WHATSAPP */
+        .wsp-float {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: var(--wsp);
+            color: #fff;
+            border: none;
+            padding: 0.85rem 1.2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.35);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            z-index: 90;
+            transition: transform 0.2s;
+        }
+
+        .wsp-float:hover {
+            transform: translateY(-2px);
+        }
+
+        footer {
+            text-align: center;
+            padding: 3rem 5%;
+            border-top: 1px solid var(--border);
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        ⚡ Carga Rápida, Audio y Distribución Directa en Perú
+    </div>
+
+    <!-- HEADER -->
+    <header>
+        <a href="#" class="logo">R&S TEC</a>
+        <nav>
+            <a href="#packs">Packs</a>
+            <a href="#catalogo">Catálogo</a>
+            <button class="cart-btn" onclick="toggleCart()">
+                🛒 Pedido <span class="cart-count" id="cart-count">0</span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- HERO LIMPIO ESTILO MILES -->
+    <div class="hero">
+        <div class="hero-logo-box">R&S</div>
+        <h1>R&S TEC</h1>
+    </div>
+
+    <!-- PACKS -->
+    <section id="packs">
+        <div class="section-header">
+            <h2>Packs de Venta</h2>
+            <p>Elige la cantidad ideal para uso personal o para surtir tu negocio.</p>
+        </div>
+
+        <div class="grid-4">
+            <!-- UNIDAD -->
+            <div class="card">
+                <div>
+                    <span class="badge-top">Unidad</span>
+                    <h3>Kit Individual</h3>
+                    <div class="price-tag">S/ 34.90 <span>/ kit</span></div>
+                    <ul class="features-list">
+                        <li>1 Cubo de carga rápida</li>
+                        <li>1 Cable reforzado</li>
+                        <li>Garantía de funcionamiento</li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="selector-box">
+                        <label>Modelo de cable:</label>
+                        <select id="model-unit">
+                            <option value="Android Tipo C">Android (Tipo C)</option>
+                            <option value="iPhone Lightning">iPhone (Lightning)</option>
+                        </select>
+                    </div>
+                    <button class="action-btn" onclick="addPack('Pack Unidad (1 Cubo + 1 Cable)', 34.90, 'model-unit')">Agregar al Pedido</button>
+                </div>
+            </div>
+
+            <!-- PACK 3x3 -->
+            <div class="card">
+                <div>
+                    <span class="badge-top">Pack 3x3</span>
+                    <h3>Pack 3 x 3</h3>
+                    <div class="price-tag">S/ 99.90 <span>/ 3 kits</span></div>
+                    <ul class="features-list">
+                        <li>3 Cubos de carga rápida</li>
+                        <li>3 Cables a elección</li>
+                        <li>Excelente opción inicial</li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="selector-box">
+                        <label>Combinación:</label>
+                        <select id="model-3x3">
+                            <option value="3 Tipo C">3 Tipo C</option>
+                            <option value="2 Tipo C + 1 iPhone">2 Tipo C + 1 iPhone</option>
+                            <option value="1 Tipo C + 2 iPhone">1 Tipo C + 2 iPhone</option>
+                        </select>
+                    </div>
+                    <button class="action-btn" onclick="addPack('Pack 3x3 (3 Cubos + 3 Cables)', 99.90, 'model-3x3')">Agregar Pack 3x3</button>
+                </div>
+            </div>
+
+            <!-- PACK 5x5 -->
+            <div class="card featured">
+                <div>
+                    <span class="badge-top">Mayor Ganancia</span>
+                    <h3>Pack 5 x 5</h3>
+                    <div class="price-tag">S/ 149.90 <span>/ 5 kits</span></div>
+                    <ul class="features-list">
+                        <li>5 Cubos de carga rápida</li>
+                        <li>5 Cables combinables (S/ 29.98 c/u)</li>
+                        <li>Máximo beneficio por unidad</li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="selector-box">
+                        <label>Combinación:</label>
+                        <select id="model-5x5">
+                            <option value="3 Tipo C + 2 Lightning">3 Tipo C + 2 Lightning</option>
+                            <option value="5 Tipo C">5 Tipo C</option>
+                            <option value="5 Lightning">5 Lightning</option>
+                            <option value="2 Tipo C + 3 Lightning">2 Tipo C + 3 Lightning</option>
+                        </select>
+                    </div>
+                    <button class="action-btn" onclick="addPack('Pack 5x5 (5 Cubos + 5 Cables)', 149.90, 'model-5x5')">Agregar Pack 5x5</button>
+                </div>
+            </div>
+
+            <!-- PACK AIRPODS -->
+            <div class="card featured">
+                <div>
+                    <span class="badge-top">x6</span>
+                    <h3>Pack AirPods x6</h3>
+                    <div class="price-tag">S/ 329.90 <span>/ 6 und.</span></div>
+                    <ul class="features-list">
+                        <li>6 unidades de AirPods</li>
+                        <li>Precio: S/ 55 c/u aprox.</li>
+                        <li>Ideal para reventa</li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="selector-box">
+                        <label>Presentación:</label>
+                        <select id="model-airpods-pack">
+                            <option value="Estándar x6 unidades">Estándar (6 unidades)</option>
+                            <option value="Consulta de versión en WhatsApp">Consultar versión al cerrar</option>
+                        </select>
+                    </div>
+                    <button class="action-btn" onclick="addPack('Pack AirPods (6 und.)', 329.90, 'model-airpods-pack')">Agregar Pack x6</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CATÁLOGO INDIVIDUAL -->
+    <section id="catalogo">
+        <div class="section-header">
+            <h2>Catálogo Individual</h2>
+            <p>Productos testeados y listos para entrega. Desde 6 unidades de AirPods aplica precio mayorista (S/ 55 c/u).</p>
+        </div>
+
+        <div class="grid-3">
+            <!-- PRODUCTO 1: TIPO C -->
+            <div class="product-card">
+                <div class="product-img-container">
+                    <img src="cubo-c.jpg" alt="Cargador Tipo C" onload="this.nextElementSibling.style.display='none';" onerror="this.style.display='none';">
+                    <div class="img-fallback">
+                        <span>CARGADOR TIPO C</span>
+                        <small>[ Sube la foto como: cubo-c.jpg ]</small>
+                    </div>
+                </div>
+                <div class="product-content">
+                    <div>
+                        <h3>Cargador Completo Android (Tipo C)</h3>
+                        <p>Cubo de pared y cable USB Tipo C de transferencia rápida y estable.</p>
+                        <div class="product-guarantee">✓ Falla de fábrica: Solucionado o intercambiado al instante</div>
+                    </div>
+                    <div class="product-bottom">
+                        <div class="unit-price">
+                            S/ 34.90
+                            <small>Cubo + Cable</small>
+                        </div>
+                        <button class="action-btn" style="width: auto; padding: 0.7rem 1.2rem;" onclick="addItem('Cargador Completo Tipo C', 34.90)">+ Agregar</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PRODUCTO 2: IPHONE -->
+            <div class="product-card">
+                <div class="product-img-container">
+                    <img src="cubo-iphone.jpg" alt="Cargador iPhone" onload="this.nextElementSibling.style.display='none';" onerror="this.style.display='none';">
+                    <div class="img-fallback">
+                        <span>CARGADOR IPHONE</span>
+                        <small>[ Sube la foto como: cubo-iphone.jpg ]</small>
+                    </div>
+                </div>
+                <div class="product-content">
+                    <div>
+                        <h3>Cargador Completo iPhone</h3>
+                        <p>Cubo de carga y cable Lightning con protección contra sobretensiones.</p>
+                        <div class="product-guarantee">✓ Falla de fábrica: Solucionado o intercambiado al instante</div>
+                    </div>
+                    <div class="product-bottom">
+                        <div class="unit-price">
+                            S/ 34.90
+                            <small>Cubo + Cable</small>
+                        </div>
+                        <button class="action-btn" style="width: auto; padding: 0.7rem 1.2rem;" onclick="addItem('Cargador Completo iPhone', 34.90)">+ Agregar</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PRODUCTO 3: AIRPODS -->
+            <div class="product-card">
+                <div class="product-img-container">
+                    <img src="airpods.jpg" alt="AirPods" onload="this.nextElementSibling.style.display='none';" onerror="this.style.display='none';">
+                    <div class="img-fallback">
+                        <span>AIRPODS</span>
+                        <small>[ Sube la foto como: airpods.jpg ]</small>
+                    </div>
+                </div>
+                <div class="product-content">
+                    <div>
+                        <h3>AirPods</h3>
+                        <p>Audífonos inalámbricos con estuche de carga. Unidad a S/ 99 y desde 6 unidades a S/ 55 c/u.</p>
+                        <div class="product-guarantee">✓ Falla de fábrica: Solucionado o intercambiado al instante</div>
+                    </div>
+                    <div class="product-bottom">
+                        <div class="unit-price">
+                            S/ 99.00
+                            <small>Mayorista 6+: S/ 55 c/u</small>
+                        </div>
+                        <button class="action-btn" style="width: auto; padding: 0.7rem 1.2rem;" onclick="addItem('AirPods', 99, 55, 6)">+ Agregar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BOTÓN FLOTANTE WHATSAPP -->
+    <button class="wsp-float" onclick="directWhatsApp()">
+        💬 Consultar por WhatsApp
+    </button>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>R&S TEC 2026 — Todos los derechos reservados</p>
+    </footer>
+
+    <!-- DRAWER CARRITO -->
+    <div class="cart-overlay" id="cart-overlay" onclick="closeCartOutside(event)">
+        <div class="cart-drawer">
+            <div>
+                <div class="cart-header">
+                    <h3>Tu Pedido — R&S TEC</h3>
+                    <button class="close-cart" onclick="toggleCart()">×</button>
+                </div>
+                <div class="cart-items" id="cart-items">
+                    <p style="color: var(--text-secondary); text-align: center; margin-top: 2rem; font-size: 0.9rem;">El carrito está vacío.</p>
+                </div>
+            </div>
+
+            <div class="cart-footer">
+                <div class="total-row">
+                    <span>Total:</span>
+                    <span id="cart-total">S/ 0.00</span>
+                </div>
+                <button class="wsp-btn" onclick="sendWhatsApp()">
+                    Cerrar Compra por WhatsApp
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const WHATSAPP_NUMBER = "51949776995";
+
+        let cart = [];
+
+        function getUnitPrice(item) {
+            if (item.wholesalePrice !== null && item.wholesaleMinQty !== null && item.qty >= item.wholesaleMinQty) {
+                return item.wholesalePrice;
+            }
+            return item.basePrice;
+        }
+
+        function toggleCart() {
+            document.getElementById('cart-overlay').classList.toggle('open');
+        }
+
+        function closeCartOutside(e) {
+            if (e.target.id === 'cart-overlay') toggleCart();
+        }
+
+        function addItem(name, basePrice, wholesalePrice = null, wholesaleMinQty = null) {
+            const existing = cart.find(item => item.name === name);
+            if (existing) {
+                existing.qty++;
+            } else {
+                cart.push({ name, basePrice, wholesalePrice, wholesaleMinQty, qty: 1 });
+            }
+            updateCartUI();
+            toggleCart();
+        }
+
+        function addPack(packName, price, selectId) {
+            const detail = document.getElementById(selectId).value;
+            addItem(`${packName} [${detail}]`, price);
+        }
+
+        function changeQty(index, delta) {
+            const item = cart[index];
+            const newQty = item.qty + delta;
+            if (newQty <= 0) {
+                cart.splice(index, 1);
+            } else {
+                item.qty = newQty;
+            }
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const container = document.getElementById('cart-items');
+            const countEl = document.getElementById('cart-count');
+            const totalEl = document.getElementById('cart-total');
+
+            const totalItems = cart.reduce((acc, item) => acc + item.qty, 0);
+            const totalPrice = cart.reduce((acc, item) => acc + (getUnitPrice(item) * item.qty), 0);
+
+            countEl.textContent = totalItems;
+            totalEl.textContent = `S/ ${totalPrice.toFixed(2)}`;
+
+            if (cart.length === 0) {
+                container.innerHTML = `<p style="color: var(--text-secondary); text-align: center; margin-top: 2rem; font-size: 0.9rem;">El carrito está vacío.</p>`;
+                return;
+            }
+
+            container.innerHTML = cart.map((item, idx) => {
+                const unitPrice = getUnitPrice(item);
+                const isWholesale = item.wholesalePrice !== null && item.qty >= item.wholesaleMinQty;
+                return `
+                    <div class="cart-item">
+                        <div>
+                            <h4>${item.name}</h4>
+                            <span>S/ ${unitPrice.toFixed(2)} c/u</span>
+                            ${isWholesale ? `<span class="wholesale-tag">✓ Precio mayorista aplicado (${item.wholesaleMinQty}+ und.)</span>` : ''}
+                        </div>
+                        <div class="qty-box">
+                            <button class="qty-btn" onclick="changeQty(${idx}, -1)">-</button>
+                            <strong>${item.qty}</strong>
+                            <button class="qty-btn" onclick="changeQty(${idx}, 1)">+</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function sendWhatsApp() {
+            if (cart.length === 0) {
+                alert("Agrega productos antes de cerrar tu compra.");
+                return;
+            }
+
+            if (!WHATSAPP_NUMBER) {
+                alert("El enlace directo de WhatsApp se habilitará en breve. ¡Tu pedido ya está listo en el carrito!");
+                return;
+            }
+
+            let message = "Hola *R&S TEC*, quiero cerrar la compra del siguiente pedido:\n\n";
+            cart.forEach(item => {
+                const unitPrice = getUnitPrice(item);
+                const subtotal = unitPrice * item.qty;
+                message += `• ${item.qty}x ${item.name} (S/ ${unitPrice.toFixed(2)} c/u) — S/ ${subtotal.toFixed(2)}\n`;
+            });
+
+            const total = cart.reduce((acc, item) => acc + (getUnitPrice(item) * item.qty), 0);
+            message += `\n*Total: S/ ${total.toFixed(2)}*\n¿Me confirman disponibilidad y método de entrega?`;
+
+            const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+        }
+
+        function directWhatsApp() {
+            if (!WHATSAPP_NUMBER) {
+                alert("Canal de WhatsApp en configuración. Pronto estará activo.");
+                return;
+            }
+            const message = "Hola *R&S TEC*, quisiera consultar sobre los cargadores, AirPods y packs disponibles.";
+            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, '_blank');
+        }
+    </script>
+</body>
+</html>
